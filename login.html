@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система входа</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, rgba(155,30,60,0.92) 0%, #020204 25%, #020204 75%, rgba(20,100,255,0.48) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #4a6bdf;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        
+        .header h1 {
+            font-weight: 600;
+            font-size: 24px;
+        }
+        
+        .form-container {
+            padding: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: #4a6bdf;
+            outline: none;
+        }
+        
+        .btn {
+            background: #4a6bdf;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #3a5bc9;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .success-message {
+            color: #27ae60;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+        
+        .footer a {
+            color: #4a6bdf;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- В вашем HTML-файле замените форму входа на эту: -->
+<form action="login.php" method="POST">
+    <div class="input-group">
+        <label style="color: white" for="username">Логин</label>
+        <input type="text" id="username" name="username" placeholder="Введите ваш логин" required>
+    </div>
+    
+    <div class="input-group">
+        <label style="color: white" for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="Введите ваш пароль" required>
+    </div>
+    
+    <button type="submit" class="btn">Войти</button
+    
+    
+</form>
+
+    <div style="text-align: center; margin: 12px;">
+    <a href="register.php" style="color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px;">
+        <strong>Регистрация</strong>
+    </a>
+</div>
+        
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginBtn = document.getElementById('loginBtn');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const errorMessage = document.getElementById('errorMessage');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Предопределенные учетные данные (в реальном приложении проверка должна быть на сервере)
+            const validUsername = 'admin';
+            const validPassword = 'password123';
+            
+            loginBtn.addEventListener('click', function() {
+                const username = usernameInput.value.trim();
+                const password = passwordInput.value.trim();
+                
+                // Сбрасываем сообщения
+                errorMessage.style.display = 'none';
+                successMessage.style.display = 'none';
+                
+                // Проверяем введенные данные
+                if (username === validUsername && password === validPassword) {
+                    // Показываем сообщение об успехе
+                    successMessage.style.display = 'block';
+                    
+                    // Через 1 секунду перенаправляем на другую страницу
+                    setTimeout(function() {
+                        window.location.href = 'profile.php'; // Замените на ваш файл
+                    }, 1000);
+                } else {
+                    // Показываем сообщение об ошибке
+                    errorMessage.style.display = 'block';
+                    
+                    // Очищаем поле пароля
+                    passwordInput.value = '';
+                    
+                    // Добавляем анимацию "тряски" при ошибке
+                    document.querySelector('.container').style.animation = 'shake 0.5s';
+                    setTimeout(function() {
+                        document.querySelector('.container').style.animation = '';
+                    }, 500);
+                }
+            });
+            
+            // Добавляем поддержку нажатия Enter
+            document.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    loginBtn.click();
+                }
+            });
+        });
+    </script>
+    
+    <style>
+        /* Анимация тряски для ошибки ввода */
+        @keyframes shake {
+            0%, 100% {transform: translateX(0);}
+            10%, 30%, 50%, 70%, 90% {transform: translateX(-10px);}
+            20%, 40%, 60%, 80% {transform: translateX(10px);}
+        }
+    </style>
+</body>
+</html>

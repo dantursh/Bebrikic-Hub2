@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BEBRIKIC — Главная</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#060608;
+      --card: rgba(255,255,255,0.03);
+      --glass-border: rgba(255,255,255,0.06);
+      --muted: #bdbdbd;
+      --accent1: #9b5cff; /* violet */
+      --accent2: #6be0ff; /* cyan */
+      --accent-glow: rgba(155,92,255,0.18);
+      --radius: 16px;
+      --container: 1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg) 0%, #020204 100%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }/* Background glows */
+.bg-glow-red, .bg-glow-blue {
+  position:fixed; pointer-events:none; z-index:0; filter:blur(160px); border-radius:50%;
+  mix-blend-mode:screen; opacity:0.9;
+}
+.bg-glow-red{ width:540px; height:540px; left:-160px; top:-120px; background:linear-gradient(135deg, rgba(155,30,60,0.42), rgba(155,30,60,0.12)); }
+.bg-glow-blue{ width:640px; height:640px; right:-200px; bottom:-120px; background:linear-gradient(135deg, rgba(20,100,255,0.36), rgba(20,100,255,0.12)); }
+
+/* Page container */
+.wrap{ max-width:var(--container); margin:32px auto; padding:0 24px; position:relative; z-index:2; }
+
+/* Header */
+header{ display:flex; align-items:center; gap:24px; }
+.logo{ font-weight:800; font-size:20px; letter-spacing:1px; color:#f5f5f5; }
+nav{ margin-left:auto; display:flex; gap:18px; align-items:center; }
+nav a{ color:var(--muted); text-decoration:none; font-weight:500; font-size:14px; padding:8px 12px; border-radius:10px; }
+nav a:hover{ color:#fff; background:linear-gradient(90deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); }
+
+/* Glass panel helper */
+.glass{ background:var(--card); border-radius:var(--radius); border:1px solid var(--glass-border); backdrop-filter: blur(12px); }
+
+/* HERO */
+.hero{ display:grid; grid-template-columns: 1fr 320px; gap:24px; margin-top:20px; align-items:center; }
+.hero-main{ padding:28px; min-height:260px; position:relative; overflow:hidden; }
+.hero-main .title{ font-size:34px; font-weight:800; line-height:1.02; margin:6px 0 8px; color: #f4f4f4; }
+.hero-main p{ color:var(--muted); margin:0 0 16px; font-size:15px; }
+.cta{ display:inline-block; padding:12px 20px; border-radius:12px; font-weight:600; text-decoration:none; background:linear-gradient(90deg,var(--accent1),var(--accent2)); box-shadow:0 6px 30px var(--accent-glow); color:#0b0b0b; }
+
+.hero-image{ position:relative; height:260px; border-radius:var(--radius); overflow:hidden; }
+.hero-image img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* Right column mini cards */
+.mini-stack{ display:flex; flex-direction:column; gap:14px; }
+.mini{ display:flex; gap:12px; align-items:center; padding:12px; }
+.mini img{ width:72px; height:48px; object-fit:cover; border-radius:10px; }
+.mini h4{ margin:0; font-size:13px; color:#eaeaea; }
+.mini p{ margin:0; font-size:12px; color:var(--muted); }
+
+/* Stats grid */
+.stats{ display:grid; grid-template-columns: repeat(4,1fr); gap:14px; margin-top:28px; }
+.stat{ padding:22px; text-align:center; border-radius:12px; }
+.stat h3{ margin:0; font-size:20px; font-weight:800; }
+.stat p{ margin:8px 0 0; color:var(--muted); font-size:13px }
+
+/* Big promo */
+.promo{ margin-top:28px; display:flex; gap:16px; }
+.promo .left{ flex:1; padding:26px; display:flex; align-items:center; border-radius:12px; }
+.promo .right{ flex:1; border-radius:12px; overflow:hidden; }
+.promo .right img{ width:100%; height:100%; object-fit:cover; display:block; }
+.promo .left h3{ margin:0; font-size:20px; }
+.promo .left p{ margin-top:8px; color:var(--muted); }
+
+/* Projects grid */
+.projects{ margin-top:30px; display:grid; grid-template-columns: repeat(2,1fr); gap:16px; }
+.proj{ position:relative; border-radius:12px; overflow:hidden; min-height:160px; display:flex; align-items:end; padding:18px; }
+.proj .info{ color:#fff; z-index:2; }
+.proj .overlay{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 70%); }
+
+/* Testimonials */
+.testimonials{ margin-top:40px; }
+.t-list{ display:grid; grid-template-columns: repeat(3,1fr); gap:14px; }
+.t-card{ padding:18px; border-radius:12px; }
+.stars{ color: #ff6dd4; font-weight:700; }
+.t-card p{ color:var(--muted); font-size:14px }
+
+/* Partners */
+.partners{ margin-top:36px; display:flex; gap:20px; align-items:center; justify-content:center; flex-wrap:wrap; opacity:0.9 }
+.partners img{ height:28px; filter:grayscale(1) contrast(0.8) brightness(1.2); opacity:0.7 }
+
+/* Footer */
+footer{ margin-top:50px; padding:36px 0 80px; color:var(--muted); }
+.footer-grid{ display:flex; gap:24px; justify-content:space-between; align-items:flex-start }
+
+/* Responsiveness */
+@media(max-width:1000px){ .hero{ grid-template-columns:1fr; } .hero-image{ height:220px } .mini-stack{ flex-direction:row } .stats{ grid-template-columns: repeat(2,1fr); } .projects{ grid-template-columns:1fr } .t-list{ grid-template-columns: repeat(1,1fr);} .footer-grid{ flex-direction:column; gap:20px }}
+@media(max-width:560px){ .wrap{ padding:0 16px } header{ flex-direction:column; align-items:flex-start } nav{ margin-left:0; margin-top:8px } .logo{ font-size:18px } .hero-main .title{ font-size:28px } }
+
+  </style>
+</head>
+<body>
+  <div class="bg-glow-red"></div>
+  <div class="bg-glow-blue"></div>  <div class="wrap">
+    <header>
+      <div class="logo">BEBRIKIC</div>
+      <nav>
+        <a href="news.php">Новости</a>
+        <a href="#projects">Проекты</a>
+        <a href="applications.php">Заявки</a>
+        <a href="profile.php">Аккаунт</a>
+      </nav>
+    </header><!-- HERO -->
+<section class="hero">
+  <div class="glass hero-main">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#060608">BK</div>
+      <div style="font-size:13px;color:var(--muted);font-weight:600">Игровой хаб</div>
+    </div>
+    <h1 class="title">Погрузись в мир BEBRIKIC</h1>
+    <p>Сборник игровых проектов: от Roblox и Minecraft до CRMP — все проекты, новости и события в одном месте.</p>
+    <a class="cta" href="#projects">Каталог проектов</a>
+  </div>
+
+  <aside style="display:flex;flex-direction:column;gap:14px">
+    <div class="glass hero-image">
+      <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=9b1f0b3a5a6e2fb0a3c8ec5b0f2c6e5a" alt="hero">
+    </div>
+
+    <div class="glass mini-stack" style="padding:10px">
+      <div class="mini">
+        <img src="https://images.unsplash.com/photo-1545235617-9465e22f9a5b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=1d5b5df8b3f8a7a0a2d5b6e3f4c2a1b" alt="thumb">
+        <div>
+          <h4>Последний апдейт</h4>
+          <p>Новый ивент в Minecraft</p>
+        </div>
+      </div>
+
+      <div class="mini">
+        <img src="https://images.unsplash.com/photo-1526378729094-2d9f9d6f7d3b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b7c8e9f0a0b3c4d5e6f7a8b9c0d1e2f" alt="thumb">
+        <div>
+          <h4>Роблокс</h4>
+          <p>Новый проект запущен</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<!-- STATS + INFO -->
+<section class="stats" aria-label="Статистика">
+  <div class="glass stat">
+    <h3>10</h3>
+    <p>Участников команды</p>
+  </div>
+  <div class="glass stat">
+    <h3>100+</h3>
+    <p>Активных игроков</p>
+  </div>
+  <div class="glass stat">
+    <h3>3 года</h3>
+    <p>На рынке проектов</p>
+  </div>
+  <div class="glass stat">
+    <h3>2 ч</h3>
+    <p>Среднее время игры</p>
+  </div>
+</section>
+
+<!-- PROMO BLOCK -->
+<section class="promo">
+  <div class="glass left">
+    <div>
+      <h3>Работаем круглосуточно</h3>
+      <p>Мы поддерживаем проекты и серверы 24/7, чтобы ты всегда мог зайти и играть. Следи за обновлениями и участвуй в ивентах.</p>
+      <div style="margin-top:12px"><a class="cta" href="#news">Посмотреть новости</a></div>
+    </div>
+  </div>
+  <div class="glass right">
+    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=7e9b4f4b7b6f9c5a2d3e4f1a2b3c4d5e" alt="promo">
+  </div>
+</section>
+
+<!-- Projects grid -->
+<section id="projects" class="projects">
+  <div class="glass proj" style="background:linear-gradient(180deg, rgba(155,92,255,0.08), rgba(0,0,0,0.35));">
+    <div class="overlay"></div>
+    <div class="info">
+      <h3>Roblox — BEBRIKIC</h3>
+      <p style="color:var(--muted)">Проекты по RolePlay режимам и своим собственным.</p>
+      <div style="margin-top:10px"><a class="cta" href="#">Подробнее</a></div>
+    </div>
+  </div>
+
+  <div class="glass proj" style="background:linear-gradient(180deg, rgba(107,224,255,0.06), rgba(0,0,0,0.35));">
+    <div class="overlay"></div>
+    <div class="info">
+      <h3>Minecraft — BEBRIKIC</h3>
+      <p style="color:var(--muted)">Серверы выживания, мини‑игры и творческие миры.</p>
+      <div style="margin-top:10px"><a class="cta" href="#">Подробнее</a></div>
+    </div>
+  </div>
+
+  <div class="glass proj" style="background:linear-gradient(180deg, rgba(200,120,255,0.04), rgba(0,0,0,0.35));">
+    <div class="overlay"></div>
+    <div class="info">
+      <h3>CRMP — BEBRIKIC</h3>
+      <p style="color:var(--muted)">Ролевой проект с кастомными системами.</p>
+      <div style="margin-top:10px"><a class="cta" href="#">COMING SOON</a></div>
+    </div>
+  </div>
+
+  <div class="glass proj" style="background:linear-gradient(180deg, rgba(120,100,255,0.04), rgba(0,0,0,0.35));">
+    <div class="overlay"></div>
+    <div class="info">
+      <h3>Бета‑проекты</h3>
+      <p style="color:var(--muted)">Новинки и тестовые миры для сообщества.</p>
+      <div style="margin-top:10px"><a class="cta" href="#">Подробнее</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <h3 style="margin:0 0 12px 0">Отзывы</h3>
+  <div class="t-list">
+    <div class="glass t-card">
+      <div class="stars">★★★★★</div>
+      <p>Отличный хаб игр — много интересных проектов и активное сообщество. Рекомендую!</p>
+      <div style="margin-top:10px;font-weight:700">Антон • Roblox Builder</div>
+    </div>
+    <div class="glass t-card">
+      <div class="stars">★★★★★</div>
+      <p>Стабильные серверы и регулярные ивенты. Отличное место для игры с друзьями.</p>
+      <div style="margin-top:10px;font-weight:700">Татьяна • Minecraft Admin</div>
+    </div>
+    <div class="glass t-card">
+      <div class="stars">★★★★★</div>
+      <p>Очень приятная атмосфера, разработчики всегда на связи. Понравилось.</p>
+      <div style="margin-top:10px;font-weight:700">София • CRMP RP</div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section class="partners" aria-label="Партнёры">
+  <img src="https://via.placeholder.com/120x28?text=VALVE" alt="valve">
+  <img src="https://via.placeholder.com/80x28?text=Nike" alt="nike">
+  <img src="https://via.placeholder.com/90x28?text=Adobe" alt="adobe">
+  <img src="https://via.placeholder.com/80x28?text=Apple" alt="apple">
+  <img src="https://via.placeholder.com/90x28?text=Binance" alt="binance">
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div style="max-width:360px">
+      <div style="font-weight:800;color:#fff;margin-bottom:6px">BEBRIKIC</div>
+      <div style="color:var(--muted);font-size:14px">Игровой проект‑хаб. Новости, проекты и сообщество в одном месте.</div>
+    </div>
+
+    <div style="display:flex;gap:40px">
+      <div>
+        <div style="color:#fff;font-weight:700;margin-bottom:8px">Компания</div>
+        <div style="color:var(--muted);display:flex;flex-direction:column;gap:6px">
+          <a href="#" style="color:var(--muted);text-decoration:none">О нас</a>
+          <a href="#" style="color:var(--muted);text-decoration:none">Команда</a>
+          <a href="#" style="color:var(--muted);text-decoration:none">Контакты</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="color:#fff;font-weight:700;margin-bottom:8px">Проекты</div>
+        <div style="color:var(--muted);display:flex;flex-direction:column;gap:6px">
+          <a href="#" style="color:var(--muted);text-decoration:none">Roblox</a>
+          <a href="#" style="color:var(--muted);text-decoration:none">Minecraft</a>
+          <a href="#" style="color:var(--muted);text-decoration:none">CRMP</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:26px;color:var(--muted);font-size:13px">© 2025 BEBRIKIC — Все права защищены</div>
+</footer>
+
+  </div>
+</body>
+</html>
